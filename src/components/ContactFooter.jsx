@@ -45,10 +45,10 @@ export default function ContactFooter({ onCopyEmail, emailCopied }) {
 
   return (
     <>
-      {/* Light Editorial Contrast Band (matching 00:30-00:31 in recording) */}
-      <section id="about" className="bg-[#F5F5F5] text-[#080808] py-20 sm:py-28">
+      {/* Light Editorial Contrast Band */}
+      <section id="about" className="bg-[#F5F5F5] text-[#080808] py-16 sm:py-28">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="text-center max-w-xl mx-auto mb-16">
+          <div className="text-center max-w-xl mx-auto mb-12 sm:mb-16">
             <p className="font-display text-lg sm:text-2xl leading-relaxed text-[#080808]/85">
               Every product begins with a real user need—translating research and wireframes into responsive interfaces that feel effortless.
             </p>
@@ -61,9 +61,9 @@ export default function ContactFooter({ onCopyEmail, emailCopied }) {
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center text-center md:text-left">
             <div className="md:col-span-6">
-              <p className="font-hand text-3xl sm:text-4xl font-semibold leading-snug text-[#D90000]">
+              <p className="font-hand text-2xl sm:text-4xl font-semibold leading-snug text-[#D90000]">
                 {PROFILE.lightQuote}
               </p>
             </div>
@@ -94,9 +94,9 @@ export default function ContactFooter({ onCopyEmail, emailCopied }) {
       </section>
 
       {/* Full-Bleed Dark Conversational Footer */}
-      <footer id="contact" className="bg-[#080808] py-16 sm:py-20 px-4 sm:px-6 text-center">
+      <footer id="contact" className="bg-[#080808] py-14 sm:py-20 px-4 sm:px-6 text-center">
         <div className="max-w-6xl mx-auto">
-          <h2 className="font-display font-bold text-4xl sm:text-7xl lg:text-[90px] tracking-tight text-white leading-none">
+          <h2 className="font-display font-bold text-[32px] sm:text-6xl lg:text-[90px] tracking-tight text-white leading-[1.04] break-words">
             coffee? chai? conversations!
           </h2>
 
@@ -175,7 +175,7 @@ export default function ContactFooter({ onCopyEmail, emailCopied }) {
               role="dialog"
               aria-modal="true"
               aria-label="Send Email to Somya"
-              className="w-full max-w-lg bg-[#0D0D0D] border border-white/15 shadow-2xl overflow-hidden text-left"
+              className="w-full max-w-lg max-h-[90dvh] overflow-y-auto bg-[#0D0D0D] border border-white/15 shadow-2xl text-left"
             >
               <div className="px-6 py-4 border-b border-white/10 bg-[#080808] flex items-center justify-between">
                 <div>

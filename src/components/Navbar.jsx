@@ -72,7 +72,7 @@ export default function Navbar({ onOpenResume }) {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="pointer-events-auto md:hidden fixed top-20 left-4 right-4 bg-[#111111] border border-white/15 p-4 flex flex-col gap-2 shadow-2xl"
+            className="pointer-events-auto md:hidden fixed top-20 left-4 right-4 max-h-[calc(100dvh-6rem)] overflow-y-auto bg-[#111111] border border-white/15 p-4 flex flex-col gap-2 shadow-2xl"
           >
             {NAV_LINKS.map((link) => (
               <a

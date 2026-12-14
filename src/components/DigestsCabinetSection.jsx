@@ -149,16 +149,17 @@ function DigestMiniDiagram({ id }) {
   );
 }
 
-function HandFanDigestCard({ d, idx, progress, onOpen }) {
+function HandFanDigestCard({ d, idx, progress, isMediumDesktop, onOpen }) {
   const [hovered, setHovered] = useState(false);
   const offset = idx - 2.5; // -2.5, -1.5, -0.5, +0.5, +1.5, +2.5
-  const x = useTransform(progress, [0.05, 0.78], [offset * 10, offset * 142]);
+  const xStep = isMediumDesktop ? 116 : 142;
+  const x = useTransform(progress, [0.05, 0.78], [offset * 10, offset * xStep]);
   const y = useTransform(
     progress,
     [0.05, 0.78],
-    [Math.abs(offset) * 3, offset * offset * 10]
+    [Math.abs(offset) * 3, offset * offset * (isMediumDesktop ? 8.5 : 10)]
   );
-  const rotate = useTransform(progress, [0.05, 0.78], [offset * 1.6, offset * 7.2]);
+  const rotate = useTransform(progress, [0.05, 0.78], [offset * 1.6, offset * (isMediumDesktop ? 6.2 : 7.2)]);
   const scale = useTransform(progress, [0.05, 0.78], [0.92, 1]);
 
   return (
@@ -170,12 +171,12 @@ function HandFanDigestCard({ d, idx, progress, onOpen }) {
         rotate,
         scale,
         zIndex: hovered ? 40 : 10 + idx,
-        marginLeft: "-118px",
+        marginLeft: isMediumDesktop ? "-102px" : "-118px",
         transformOrigin: "bottom center",
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="absolute left-1/2 bottom-12 w-[236px]"
+      className="absolute left-1/2 bottom-12 w-[204px] xl:w-[236px]"
     >
       <motion.button
         type="button"
@@ -264,7 +265,16 @@ export default function DigestsCabinetSection() {
   const [activeDigestIdx, setActiveDigestIdx] = useState(null);
   const [likes, setLikes] = useState({});
   const [activeCabinetIdx, setActiveCabinetIdx] = useState(0);
+  const [isMediumDesktop, setIsMediumDesktop] = useState(false);
   const activeCabinet = CABINET_ITEMS[activeCabinetIdx];
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px) and (max-width: 1279px)");
+    const sync = () => setIsMediumDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
 
   const digestsRef = useRef(null);
   const { scrollYProgress: digestsProgress } = useScroll({
@@ -332,6 +342,7 @@ export default function DigestsCabinetSection() {
                 d={d}
                 idx={idx}
                 progress={digestsProgress}
+                isMediumDesktop={isMediumDesktop}
                 onOpen={() => setActiveDigestIdx(idx)}
               />
             ))}
@@ -390,7 +401,7 @@ export default function DigestsCabinetSection() {
                     type="button"
                     onMouseEnter={() => setActiveCabinetIdx(idx)}
                     onClick={() => setActiveCabinetIdx(idx)}
-                    className={`w-full text-left font-display font-bold text-2xl sm:text-4xl tracking-tight py-1 transition-all cursor-pointer flex items-center gap-3 ${
+                    className={`w-full text-left font-display font-bold text-xl sm:text-3xl lg:text-4xl tracking-tight py-1.5 transition-all cursor-pointer flex items-center gap-2.5 sm:gap-3 ${
                       isActive ? "text-white translate-x-2" : "text-white/30 hover:text-white/65"
                     }`}
                   >
@@ -462,9 +473,9 @@ export default function DigestsCabinetSection() {
               role="dialog"
               aria-modal="true"
               aria-label={`${selectedDigest.title} Field Note`}
-              className="w-full max-w-2xl bg-[#0D0D0D] border border-white/15 shadow-2xl overflow-hidden"
+              className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#0D0D0D] border border-white/15 shadow-2xl"
             >
-              <div className="px-6 py-4 border-b border-white/10 bg-[#080808] flex items-center justify-between gap-3">
+              <div className="sticky top-0 z-10 px-4 sm:px-6 py-4 border-b border-white/10 bg-[#080808] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <span className="font-mono text-[10px] px-2.5 py-1 bg-[#FF0000] text-black font-bold">
                     LOG_0{activeDigestIdx + 1}
@@ -483,7 +494,7 @@ export default function DigestsCabinetSection() {
                 </button>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-6">
+              <div className="p-4 sm:p-8 space-y-5 sm:space-y-6">
                 <div>
                   <p className="font-mono text-[11px] tracking-[0.16em] text-[#FF0000] uppercase">
                     {selectedDigest.kicker}

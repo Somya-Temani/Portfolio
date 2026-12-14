@@ -37,11 +37,11 @@ export default function WordRevealSection({
     <section
       ref={containerRef}
       id={id}
-      className="relative h-[195vh] max-w-5xl mx-auto px-4 sm:px-6"
+      className="relative h-[155vh] sm:h-[185vh] lg:h-[195vh] max-w-5xl mx-auto px-4 sm:px-6"
     >
-      <div className="sticky top-0 h-screen flex flex-col justify-center py-12">
+      <div className="sticky top-0 h-[100svh] flex flex-col justify-center py-8 sm:py-12">
         {(leftMeta || centerMeta || rightMeta) && (
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-10 font-mono text-[11px] text-white/55">
+          <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3 mb-6 sm:mb-10 font-mono text-[10px] sm:text-[11px] text-white/55">
             <span>{leftMeta}</span>
             <span>{centerMeta}</span>
             <span>{rightMeta}</span>
@@ -49,7 +49,7 @@ export default function WordRevealSection({
         )}
 
         <p
-          className={`font-display font-medium text-3xl sm:text-5xl lg:text-[54px] leading-[1.15] tracking-tight text-white ${
+          className={`font-display font-medium text-[26px] sm:text-5xl lg:text-[54px] leading-[1.18] sm:leading-[1.15] tracking-tight text-white ${
             centered ? "text-center max-w-4xl mx-auto" : "text-left"
           }`}
         >

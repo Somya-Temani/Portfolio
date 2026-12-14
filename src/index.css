@@ -29,9 +29,11 @@
     border-color 0.3s ease;
 }
 
-.ref-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(255, 0, 0, 0.6);
+@media (hover: hover) {
+  .ref-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 0, 0, 0.6);
+  }
 }
 
 @keyframes marquee {

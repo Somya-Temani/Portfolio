@@ -35,9 +35,9 @@ export default function ResumeModal({ open, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-label="Somya Temani Resume Summary"
-            className="w-full max-w-2xl max-h-[88vh] overflow-y-auto bg-[#0D0D0D] border border-white/15 shadow-2xl"
+            className="w-full max-w-2xl max-h-[90dvh] overflow-y-auto bg-[#0D0D0D] border border-white/15 shadow-2xl"
           >
-            <div className="sticky top-0 bg-[#080808] border-b border-white/10 px-6 py-4 flex items-center justify-between">
+            <div className="sticky top-0 bg-[#080808] border-b border-white/10 px-4 sm:px-6 py-4 flex items-center justify-between gap-3">
               <div>
                 <span className="font-mono text-[10px] tracking-[0.2em] text-[#FF0000]">
                   CURRICULUM VITAE

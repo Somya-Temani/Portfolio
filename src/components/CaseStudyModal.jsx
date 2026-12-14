@@ -48,10 +48,10 @@ export default function CaseStudyModal({ project, onClose }) {
             role="dialog"
             aria-modal="true"
             aria-label={`${project.title} Case Study`}
-            className="w-full max-w-4xl max-h-[90vh] overflow-y-auto bg-[#0D0D0D] border border-white/15 shadow-2xl rounded-[28px]"
+            className="w-full max-w-4xl max-h-[90dvh] overflow-y-auto bg-[#0D0D0D] border border-white/15 shadow-2xl rounded-2xl sm:rounded-[28px]"
           >
             {/* Sticky Header */}
-            <div className="sticky top-0 z-20 soft-pill-glass border-b border-white/10 px-5 sm:px-8 py-4 flex items-center justify-between gap-4">
+            <div className="sticky top-0 z-20 bg-[#080808]/95 backdrop-blur-md border-b border-white/10 px-4 sm:px-8 py-4 flex items-center justify-between gap-3 sm:gap-4">
               <div className="flex items-center gap-3 flex-wrap">
                 <span className="font-mono text-[11px] font-medium px-3 py-1 rounded-full bg-white/5 border border-white/15 text-[#DAC5A7]">
                   {project.category}

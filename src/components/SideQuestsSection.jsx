@@ -558,7 +558,7 @@ export default function SideQuestsSection() {
         />
 
         {/* Left Column: Interactive Principle Switcher Rail */}
-        <div className="relative z-10 lg:col-span-5 border-b lg:border-b-0 lg:border-r border-white/10 p-4 sm:p-6 flex flex-col justify-between bg-[#0B0B0B]/85">
+        <div className="relative z-10 min-w-0 lg:col-span-5 border-b lg:border-b-0 lg:border-r border-white/10 p-4 sm:p-6 flex flex-col justify-between bg-[#0B0B0B]/85">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
             <span className="font-mono text-[10px] tracking-[0.2em] text-white/55 uppercase">
               CRAFT MODULES (04)
@@ -624,7 +624,7 @@ export default function SideQuestsSection() {
         </div>
 
         {/* Right Column: Live Interactive Canvas */}
-        <div className="relative z-10 lg:col-span-7 p-5 sm:p-8 flex flex-col justify-between bg-[#0E0E0E]">
+        <div className="relative z-10 min-w-0 lg:col-span-7 p-4 sm:p-8 flex flex-col justify-between bg-[#0E0E0E]">
           {/* Studio Top Chrome */}
           <div className="flex items-center justify-between mb-6 pb-3 border-b border-white/10">
             <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.16em] text-white/50">

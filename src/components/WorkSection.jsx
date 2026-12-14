@@ -27,7 +27,7 @@ function ShowcaseCard({ project, idx, onSelectCase }) {
   return (
     <motion.article
       layout
-      initial={{ opacity: 0, y: 24, rotate: restingRotate }}
+      initial={{ opacity: 0, y: 24, rotate: 0 }}
       whileInView={{ opacity: 1, y: 0, rotate: restingRotate }}
       whileHover={{
         y: -12,
@@ -40,7 +40,7 @@ function ShowcaseCard({ project, idx, onSelectCase }) {
       transition={{ duration: 0.45, delay: idx * 0.05 }}
       onMouseMove={handleMouseMove}
       onClick={() => onSelectCase(project)}
-      className="group relative ref-card overflow-hidden flex flex-col cursor-pointer transition-[border-color,box-shadow] duration-300 hover:border-[#FF0000]/65 hover:shadow-[0_26px_60px_rgba(255,0,0,0.16)]"
+      className="group relative ref-card overflow-hidden flex flex-col cursor-pointer transition-[border-color,box-shadow] duration-300 hover:border-[#FF0000]/65 hover:shadow-[0_26px_60px_rgba(255,0,0,0.16)] max-sm:!transform-none"
     >
       {/* Dynamic Cursor-Following Spotlight Overlay */}
       <motion.div
@@ -50,7 +50,7 @@ function ShowcaseCard({ project, idx, onSelectCase }) {
       />
 
       {/* Studio Device Mockup Visual */}
-      <div className="relative h-64 sm:h-76 border-b border-white/10 overflow-hidden bg-[#0E0E0E]">
+      <div className="relative h-52 sm:h-72 lg:h-76 border-b border-white/10 overflow-hidden bg-[#0E0E0E]">
         <img
           src={project.image}
           alt={`${project.title} UI/UX Showcase`}
@@ -75,44 +75,44 @@ function ShowcaseCard({ project, idx, onSelectCase }) {
           <span className="font-mono text-[10px] tracking-[0.18em] px-2.5 py-1 bg-black/75 backdrop-blur-sm border border-white/15 group-hover:border-[#FF0000]/50 text-white/90 transition-colors">
             0{idx + 1} // {project.year}
           </span>
-          <span className="font-mono text-[10px] tracking-[0.14em] px-2.5 py-1 bg-[#FF0000] text-black font-bold opacity-0 -translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+          <span className="font-mono text-[9px] sm:text-[10px] tracking-[0.14em] px-2 sm:px-2.5 py-1 bg-[#FF0000] text-black font-bold opacity-100 sm:opacity-0 sm:-translate-y-2 sm:group-hover:opacity-100 sm:group-hover:translate-y-0 transition-all duration-300">
             OPEN CASE STUDY ↗
           </span>
         </div>
       </div>
 
       {/* Editorial Card Footer */}
-      <div className="relative z-10 p-6 sm:p-7 flex-1 flex flex-col justify-between bg-[#0D0D0D]">
+      <div className="relative z-10 p-4 sm:p-7 flex-1 flex flex-col justify-between bg-[#0D0D0D]">
         <div>
-          <div className="flex items-start justify-between gap-4">
-            <div>
+          <div className="flex items-start justify-between gap-3 sm:gap-4">
+            <div className="min-w-0">
               <span className="font-mono text-[10px] tracking-[0.18em] text-[#FF0000] uppercase font-semibold">
                 {project.category}
               </span>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl tracking-tight text-white group-hover:text-[#FADADD] group-hover:translate-x-1 transition-all duration-300 mt-1">
+              <h3 className="font-display font-bold text-xl sm:text-3xl tracking-tight text-white group-hover:text-[#FADADD] group-hover:translate-x-1 transition-all duration-300 mt-1">
                 {project.title}
               </h3>
             </div>
 
-            <span className="w-10 h-10 shrink-0 border border-white/15 bg-[#080808] group-hover:bg-[#FF0000] group-hover:border-[#FF0000] group-hover:text-black text-white flex items-center justify-center transition-all duration-300 group-hover:scale-110">
+            <span className="w-9 h-9 sm:w-10 sm:h-10 shrink-0 border border-white/15 bg-[#080808] group-hover:bg-[#FF0000] group-hover:border-[#FF0000] group-hover:text-black text-white flex items-center justify-center transition-all duration-300 group-hover:scale-110">
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </span>
           </div>
 
-          <p className="text-sm text-white/75 mt-1.5 font-medium">
+          <p className="text-xs sm:text-sm text-white/75 mt-1.5 font-medium">
             {project.subtitle}
           </p>
-          <p className="text-xs sm:text-sm text-white/55 group-hover:text-white/75 transition-colors mt-2.5 leading-relaxed">
+          <p className="text-xs sm:text-sm text-white/55 group-hover:text-white/75 transition-colors mt-2 leading-relaxed">
             {project.summary}
           </p>
         </div>
 
         {/* Compact Outcome Strip */}
-        <div className="mt-5 pt-4 border-t border-white/10 group-hover:border-[#FF0000]/30 transition-colors grid grid-cols-3 gap-2">
+        <div className="mt-4 sm:mt-5 pt-4 border-t border-white/10 group-hover:border-[#FF0000]/30 transition-colors grid grid-cols-3 gap-1.5 sm:gap-2">
           {project.impact.map((item) => (
             <div
               key={item.label}
-              className="bg-[#080808] border border-white/10 group-hover:border-white/25 px-2.5 py-2 text-center transition-all duration-300 group-hover:-translate-y-0.5"
+              className="bg-[#080808] border border-white/10 group-hover:border-white/25 px-1.5 sm:px-2.5 py-2 text-center transition-all duration-300 group-hover:-translate-y-0.5 min-w-0"
             >
               <p className="font-display font-bold text-xs sm:text-sm text-white">
                 {item.metric}
@@ -178,7 +178,7 @@ export default function WorkSection({ onSelectCase }) {
       </motion.div>
 
       {/* Large Studio Mockup Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
         {visibleProjects.map((project, idx) => (
           <ShowcaseCard
             key={project.id}

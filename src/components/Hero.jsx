@@ -16,11 +16,11 @@ export default function Hero() {
   return (
     <section
       id="hero-banner"
-      className="relative pt-28 pb-16 sm:pt-32 sm:pb-20 overflow-hidden bg-[#080808]"
+      className="relative pt-24 pb-12 sm:pt-32 sm:pb-20 overflow-hidden bg-[#080808]"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
         {/* Centered Monochrome Portrait + Floating Objects + Tilted Pink Note Card */}
-        <div className="relative w-72 h-72 sm:w-96 sm:h-88 flex items-center justify-center">
+        <div className="relative w-64 h-68 sm:w-96 sm:h-88 flex items-center justify-center">
           {/* Floating Monochrome Studio Object 1: Laptop (Left) */}
           <motion.div
             animate={{ y: [0, -8, 0], rotate: [-12, -8, -12] }}
@@ -79,13 +79,13 @@ export default function Hero() {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080808] via-[#080808]/75 to-transparent" />
           </motion.div>
 
-          {/* Tilted Blush-Pink Handwritten Note Card (Signature Element in Video 00:00) */}
+          {/* Tilted Blush-Pink Handwritten Note Card */}
           <motion.div
             initial={{ opacity: 0, rotate: -10, y: 12 }}
             animate={{ opacity: 1, rotate: -6, y: 0 }}
             whileHover={{ rotate: 0, scale: 1.04 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="absolute bottom-7 left-3 sm:left-12 bg-[#FADADD] text-[#111111] px-4 py-2.5 shadow-2xl border border-black/15 text-left"
+            className="absolute bottom-5 left-0 sm:bottom-7 sm:left-12 bg-[#FADADD] text-[#111111] px-3 py-2 sm:px-4 sm:py-2.5 shadow-2xl border border-black/15 text-left"
           >
             <p className="font-hand text-base sm:text-lg font-bold leading-tight">
               {PROFILE.noteCardLabel}
@@ -105,7 +105,7 @@ export default function Hero() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -14, opacity: 0 }}
               transition={{ duration: 0.25 }}
-              className="font-mono text-[11px] tracking-[0.35em] text-white/60 uppercase"
+              className="font-mono text-[10px] sm:text-[11px] tracking-[0.22em] sm:tracking-[0.35em] text-white/60 uppercase"
             >
               {PROFILE.spacedRoles[roleIdx]}
             </motion.p>
@@ -117,7 +117,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.08 }}
-          className="font-display font-bold text-5xl sm:text-7xl lg:text-[82px] leading-none tracking-tight text-white"
+          className="font-display font-bold text-[38px] sm:text-7xl lg:text-[82px] leading-none tracking-tight text-white"
         >
           {PROFILE.name}
         </motion.h1>
@@ -147,9 +147,9 @@ export default function Hero() {
         </motion.a>
 
         {/* Sliding Monochrome Strip (matching reference marquee) */}
-        <div className="mt-12 w-full relative overflow-hidden py-2">
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#080808] to-transparent z-10" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#080808] to-transparent z-10" />
+        <div className="mt-10 sm:mt-12 w-full relative overflow-hidden py-2">
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-8 sm:w-16 bg-gradient-to-r from-[#080808] to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-8 sm:w-16 bg-gradient-to-l from-[#080808] to-transparent z-10" />
           <div className="animate-marquee opacity-55 hover:opacity-90 transition-opacity">
             {[
               ...PROFILE.collaborations,
@@ -157,7 +157,7 @@ export default function Hero() {
               ...PROFILE.collaborations,
               ...PROFILE.collaborations,
             ].map((item, idx) => (
-                <div key={`${item}-${idx}`} className="flex items-center gap-8 px-5">
+                <div key={`${item}-${idx}`} className="flex items-center gap-5 sm:gap-8 px-3 sm:px-5">
                   <span className="font-mono text-[11px] tracking-[0.22em] text-white whitespace-nowrap">
                     {item}
                   </span>
